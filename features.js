@@ -19,14 +19,14 @@ function playTracked(url,button,label){
   }
   const audio=new Audio(url);audio.volume=masterVolume;audio.preload='auto';audio.loop=false;
   activeAudios.push(audio);buttonAudio.set(button,audio);
-  const cleanup=()=>{activeAudios=activeAudios.filter(a=>a!==audio);if(buttonAudio.get(button)===audio)buttonAudio.delete(button);button.classList.remove('playing');if(!activeAudios.length)updatePlayback('Aucun son en lecture',false);};
+  const cleanup=()=>{activeAudios=activeAudios.filter(a=>a!==audio);if(buttonAudio.get(button)===audio)buttonAudio.delete(button);button.classList.remove('playing','paused');if(!activeAudios.length)updatePlayback('Aucun son en lecture',false);};
   audio.addEventListener('ended',cleanup,{once:true});
   audio.addEventListener('error',()=>{cleanup();updatePlayback('Son indisponible — vérifie ta connexion',false);},{once:true});
   audio.play().then(()=>{button.classList.add('playing');updatePlayback(special?'Airhorn Airball en lecture — superposition autorisée':'Son en lecture');}).catch(()=>{cleanup();updatePlayback('Appuie à nouveau pour autoriser le son',false);});
 }
 playRealSound=function(key,button,label){const url=realSounds[key];if(!url){updatePlayback('Son réel bientôt disponible',false);return;}playTracked(offlineSoundSources[url]||url,button,label);};
 playPersonalSound=function(url,button,label){playTracked(url,button,label);};
-pauseOrResumeButton=function(button){const audio=buttonAudio.get(button);if(!audio)return;const control=button.querySelector('.sound-pause');if(audio.paused){audio.play().then(()=>{button.classList.add('playing');if(control)control.innerHTML='<span class="pause-symbol">Ⅱ</span>';updatePlayback('Son repris');}).catch(()=>updatePlayback('Impossible de reprendre le son',false));}else{audio.pause();button.classList.remove('playing');if(control)control.innerHTML='<span class="play-symbol">▶</span>';updatePlayback('Son en pause');}};
+pauseOrResumeButton=function(button){const audio=buttonAudio.get(button);if(!audio)return;const control=button.querySelector('.sound-pause');if(audio.paused){audio.play().then(()=>{button.classList.remove('paused');button.classList.add('playing');if(control)control.innerHTML='<span class="pause-symbol">Ⅱ</span>';updatePlayback('Son repris');}).catch(()=>updatePlayback('Impossible de reprendre le son',false));}else{audio.pause();button.classList.remove('playing');button.classList.add('paused');if(control)control.innerHTML='<span class="play-symbol">▶</span>';updatePlayback('Son en pause');}};
 manageSoundButton=function(tab,item){const key=buttonId(tab,item[0]);const choice=prompt('Options du bouton :\n1 = Renommer\n2 = Supprimer\n\nEntre 1 ou 2');if(choice==='1'){const name=prompt('Nouveau nom :',shownLabel(tab,item[0]));if(name&&name.trim()){buttonPrefs[key]=name.trim();persistButtonSettings();render();}}else if(choice==='2'&&confirm('Masquer ce bouton sur cet appareil ? Le fichier MP3 original restera sur GitHub.')){hiddenButtons.add(key);persistButtonSettings();render();}};
 render=function(){
  const data=categories[currentTab];title.textContent=data.title;eyebrow.textContent=data.eyebrow;
@@ -40,7 +40,7 @@ render=function(){
   main.querySelector('.sound-name').textContent=shownLabel(currentTab,item[0]);main.querySelector('.sound-type').textContent=item[2];
   const pause=document.createElement('button');pause.type='button';pause.className='sound-pause';pause.setAttribute('aria-label','Mettre en pause ou reprendre');pause.innerHTML='<span class="pause-symbol">Ⅱ</span>';pause.addEventListener('click',e=>{e.stopPropagation();pauseOrResumeButton(tile);});
   const menu=document.createElement('button');menu.type='button';menu.className='sound-menu';menu.textContent='⋯';menu.setAttribute('aria-label','Options du son');menu.addEventListener('click',e=>{e.stopPropagation();manageSoundButton(currentTab,item);});
-  main.addEventListener('click',()=>{const current=buttonAudio.get(tile);if(current&&!current.paused&&!current.ended)return;if(item[0]==='SILENCE...'){document.getElementById('stopAll').click();return;}if(item[4])playPersonalSound(item[4],tile,item[0]);else playRealSound(soundForLabel[item[0]],tile,item[0]);});
+  main.addEventListener('click',()=>{const current=buttonAudio.get(tile);if(current&&!current.ended){if(current.paused)pauseOrResumeButton(tile);return;}if(item[0]==='SILENCE...'){document.getElementById('stopAll').click();return;}if(item[4])playPersonalSound(item[4],tile,item[0]);else playRealSound(soundForLabel[item[0]],tile,item[0]);});
   tile.append(main,pause,menu);grid.appendChild(tile);
  });
 };
