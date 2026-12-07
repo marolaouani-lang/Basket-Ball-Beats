@@ -1,5 +1,5 @@
 const categories = {
-  attaque:{title:"ATTAQUE",eyebrow:"FAIRE EXPLOSER LE COMPTEUR",items:[]},
+  attaque:{title:"ATTAQUE",eyebrow:"FAIRE EXPLOSER LE COMPTEUR",items:[["2 POINTS","🏀","PANIER RÉUSSI","green","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/Eleven%20Labs%20-%202%20points%20.mp3"]]},
   defense:{title:"DÉFENSE",eyebrow:"FAIRE MONTER LA PRESSION",items:[]},
   ambiance:{title:"AMBIANCE",eyebrow:"FAIRE VIBRER LA SALLE",items:[]},
   match:{title:"MATCH",eyebrow:"LES TEMPS FORTS DE LA RENCONTRE",items:[]},
