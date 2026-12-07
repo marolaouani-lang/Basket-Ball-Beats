@@ -6,8 +6,8 @@ function persistButtonSettings(){localStorage.setItem('basketButtonPrefs',JSON.s
 function buttonId(tab,label){return tab+'::'+label;}
 function shownLabel(tab,label){return buttonPrefs[buttonId(tab,label)]||label;}
 function updatePlayback(message,active=true){state.classList.toggle('active',active);state.innerHTML='<span class="pulse"></span> '+message;}
-function isAirballException(label){return String(label||'').toLowerCase().replace(/\.mp3$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim()==='airhorn airball sound effect';}
-function stopTrackedAudio(audio,button){try{audio.pause();audio.currentTime=0;}catch(e){}activeAudios=activeAudios.filter(a=>a!==audio);if(button){buttonAudio.delete(button);button.classList.remove('playing');}}
+function isAirballException(label){const name=String(label||'').toLowerCase().replace(/\.mp3$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();return name==='airhorn airball sound effect'||name==='air horn airball sound effect';}
+function stopTrackedAudio(audio,button){try{audio.pause();audio.currentTime=0;}catch(e){}activeAudios=activeAudios.filter(a=>a!==audio);if(button){buttonAudio.delete(button);button.classList.remove('playing','paused');}}
 function playTracked(url,button,label){
   const special=isAirballException(label);
   const existing=buttonAudio.get(button);
@@ -32,7 +32,7 @@ render=function(){
  const data=categories[currentTab];title.textContent=data.title;eyebrow.textContent=data.eyebrow;
  const items=data.items.filter(item=>!hiddenButtons.has(buttonId(currentTab,item[0])));
  count.textContent=items.length+' sons';grid.innerHTML='';
- if(!items.length){grid.innerHTML='<div class="empty-state"><div>⭐</div><h3>TES SONS PERSONNELS</h3><p>Aucun son disponible pour le moment.</p></div>';return;}
+ if(!items.length){const personal=currentTab==='mes-sons';grid.innerHTML='<div class="empty-state"><div>'+(personal?'⭐':'🏀')+'</div><h3>'+(personal?'TES SONS PERSONNELS':'ONGLET VIDE')+'</h3><p>'+(personal?'Aucun son personnel disponible pour le moment.':'Les sons de cet onglet ont été retirés. Utilise « Mes sons » pour lancer ta bibliothèque audio.')+'</p></div>';return;}
  items.forEach(item=>{
   const tile=document.createElement('div');tile.className='sound-button '+item[3];tile.dataset.soundLabel=item[0];
   const main=document.createElement('button');main.type='button';main.className='sound-main';main.setAttribute('aria-label','Jouer '+shownLabel(currentTab,item[0]));
