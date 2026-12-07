@@ -1,5 +1,5 @@
 const categories = {
-  attaque:{title:"ATTAQUE",eyebrow:"FAIRE EXPLOSER LE COMPTEUR",items:[["2 POINTS","🏀","PANIER RÉUSSI","green","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/Eleven%20Labs%20-%202%20points%20.mp3"]]},
+  attaque:{title:"ATTAQUE",eyebrow:"FAIRE EXPLOSER LE COMPTEUR",items:[["2 POINTS","🏀","PANIER RÉUSSI","green","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/Eleven%20Labs%20-%202%20points%20.mp3"],["2 PTS","🏀","SON BOUTON 2 PTS","green","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/Son%20Bouton%202%20pts.mp3"],["2 PTS FUNNY","😂","COMMUNITY FUNNY","purple","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/%E2%80%9C2%20points%E2%80%9D%20%23community%20%23funny.mp3"],["3 POINTS","🎯","ELEVENLABS 3 PTS","blue","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/ElevenLabs%20-%203%20pts.mp3"],["FROM DOWNTOWN","🔥","TIR À 3 POINTS","orange","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/ElevenLabs%20-%20From%20Downtown.mp3"]]},
   defense:{title:"DÉFENSE",eyebrow:"FAIRE MONTER LA PRESSION",items:[]},
   ambiance:{title:"AMBIANCE",eyebrow:"FAIRE VIBRER LA SALLE",items:[]},
   match:{title:"MATCH",eyebrow:"LES TEMPS FORTS DE LA RENCONTRE",items:[]},
