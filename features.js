@@ -1,6 +1,8 @@
 // BASKET SOUND DJ - commandes personnalisées des boutons
-const buttonPrefs=JSON.parse(localStorage.getItem('basketButtonPrefs')||'{}');
-const hiddenButtons=new Set(JSON.parse(localStorage.getItem('basketHiddenButtons')||'[]'));
+function readSavedObject(key,fallback){try{return JSON.parse(localStorage.getItem(key)||fallback)}catch(e){return JSON.parse(fallback)}}
+const buttonPrefs=readSavedObject('basketButtonPrefs','{}');
+// Ne jamais laisser un ancien réglage local masquer les boutons de base.
+const hiddenButtons=new Set();
 const buttonAudio=new Map();
 function persistButtonSettings(){localStorage.setItem('basketButtonPrefs',JSON.stringify(buttonPrefs));localStorage.setItem('basketHiddenButtons',JSON.stringify([...hiddenButtons]));}
 function buttonId(tab,label){return tab+'::'+label;}
