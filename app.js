@@ -1,8 +1,47 @@
+function sound(label, icon, type, color, filename){
+  return [label,icon,type,color,"https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/"+encodeURIComponent(filename)];
+}
 const categories = {
-  attaque:{title:"ATTAQUE",eyebrow:"FAIRE EXPLOSER LE COMPTEUR",items:[["2 POINTS","🏀","PANIER RÉUSSI","green","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/Eleven%20Labs%20-%202%20points%20.mp3"],["2 PTS","🏀","SON BOUTON 2 PTS","green","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/Son%20Bouton%202%20pts.mp3"],["3 POINTS","🎯","ELEVENLABS 3 PTS","blue","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/ElevenLabs%20-%203%20pts.mp3"],["FROM DOWNTOWN","🔥","TIR À 3 POINTS","orange","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/ElevenLabs%20-%20From%20Downtown.mp3"],["APPLAUDISSEMENT","👏","APPLAUSE","purple","https://raw.githubusercontent.com/marolaouani-lang/Basket-Ball-Beats/main/sons/Applause%20-%20Sound%20Effect.mp3"]]},
-  defense:{title:"DÉFENSE",eyebrow:"FAIRE MONTER LA PRESSION",items:[]},
-  ambiance:{title:"AMBIANCE",eyebrow:"FAIRE VIBRER LA SALLE",items:[]},
-  match:{title:"MATCH",eyebrow:"LES TEMPS FORTS DE LA RENCONTRE",items:[]},
+  attaque:{title:"ATTAQUE",eyebrow:"FAIRE EXPLOSER LE COMPTEUR",items:[
+    sound("2 POINTS","🏀","PANIER RÉUSSI","green","Eleven Labs - 2 points .mp3"),
+    sound("2 PTS","🏀","SON BOUTON 2 PTS","green","Son Bouton 2 pts.mp3"),
+    sound("3 POINTS","🎯","ELEVENLABS 3 PTS","blue","ElevenLabs - 3 pts.mp3"),
+    sound("FROM DOWNTOWN","🔥","TIR À 3 POINTS","orange","ElevenLabs - From Downtown.mp3"),
+    sound("NBA 3 POINTS","🎯","ANNONCE / EFFET 3 PTS","blue","NBA 3 points.mp3"),
+    sound("APPLAUDISSEMENT","👏","APPLAUSE","purple","Applause - Sound Effect.mp3"),
+    sound("CASH REGISTER","💰","EFFET PANIER","orange","Cash_Register_Cha-Ching__Sound_Effect__Kaching_-_Sound_-_HD_1 (trimmed by happyscribe.com).mp3"),
+    sound("ANKARA","⚽","MÈME / ACTION","purple","Ankara Mini Messi vs. Getafe CF (Solo Goal Meme).mp3"),
+    sound("2 POINTS (MÈME)","🎙️","VERSION HUMOUR","purple","“2 points” #community #funny.mp3")
+  ]},
+  defense:{title:"DÉFENSE",eyebrow:"FAIRE MONTER LA PRESSION",items:[
+    sound("NOT IN MY HOUSE","🛡️","CONTRE / INTIMIDATION","blue","ElevenLabs - Not in My House.mp3"),
+    sound("NOT IN MY HOUSE (EDIT)","🚫","CONTRE / INTIMIDATION","blue","Not in my house-edit.mp3"),
+    sound("AIRBALL","📢","AIRHORN / RATÉ","orange","Airhorn airball sound effect.mp3"),
+    sound("NBA SOUND EFFECTS","🏟️","EFFETS NBA","purple","NBA SOUND EFFECTS 3.mp3")
+  ]},
+  ambiance:{title:"AMBIANCE",eyebrow:"FAIRE VIBRER LA SALLE",items:[
+    sound("ORGAN THEMES","🎹","ORGUE DE SALLE","purple","Famous Organ Themes at Basketball and Baseball games.mp3"),
+    sound("ORGANO NBA","🎹","ORGUE NBA","purple","Órgano NBA 🏀 ⛹‍♂️ #piano #nba #pianotutorial.mp3"),
+    sound("NBA SOUND","🏟️","AMBIANCE NBA","blue","NBA Sound.mp3"),
+    sound("TROMPETTE","🎺","BRUITAGE","orange","Bruitage trompette.mp3"),
+    sound("LAKERS SITUATION 1","💜","AMBIANCE / MOMENT FORT","purple","LA Lakers Situation 1 .mp3"),
+    sound("LAKERS SITUATION 2","💜","AMBIANCE / MOMENT FORT","purple","LA Lakers Situation 2.mp3"),
+    sound("LAKERS SITUATION 3","💜","AMBIANCE / MOMENT FORT","purple","LA Lakers Situation 3.mp3"),
+    sound("LAKERS SITUATION 4","💜","AMBIANCE / MOMENT FORT","purple","LA Lakers Situation 4.mp3"),
+    sound("FAMILLE ADDAMS","🕸️","MUSIQUE / AMBIANCE","purple","Ge ne rique - La Famille Addams-edit.mp3"),
+    sound("IMPERIAL MARCH","🎬","MUSIQUE / ENTRÉE","purple","Star War - The Imperial March.mp3")
+  ]},
+  match:{title:"MATCH",eyebrow:"LES TEMPS FORTS DE LA RENCONTRE",items:[
+    sound("LET'S GET READY","🥊","LANCEMENT DU MATCH","orange","Lets get ready to rumble Sound Effect.mp3"),
+    sound("CHANGEMENT","🎺","SIGNAL / TRANSITION","orange","Changement Trompette.mp3"),
+    sound("APPLAUDISSEMENT","👏","RÉACTION DU PUBLIC","purple","Applause - Sound Effect.mp3"),
+    sound("NBA SOUND EFFECTS","🏟️","EFFETS DE MATCH","blue","NBA SOUND EFFECTS 3.mp3"),
+    sound("CHEH","😏","MÈME / MOMENT FORT","purple","CHEH - MASKEY (mp3cut.net).mp3"),
+    sound("OMG","😲","MÈME / SURPRISE","purple","OMG (meme) - Sound Effect.mp3"),
+    sound("WAIT A MINUTE","🤨","MÈME / SURPRISE","purple","Wait A Minute  Who Are You Meme Sound Effect  HD  -edit.mp3"),
+    sound("FAHH","😂","MÈME / HUMOUR","purple","“Fahh” - meme sound effect (mp3cut.net).mp3"),
+    sound("NOT TUFF","😂","MÈME / HUMOUR","purple","This_is_not_tuff_memes_funny_shorts (trimmed by happyscribe.com).mp3")
+  ]},
   "mes-sons":{title:"MES SONS",eyebrow:"TON ESPACE PERSONNEL",items:[]}
 };
 const grid=document.getElementById("soundGrid"), title=document.getElementById("sectionTitle"), eyebrow=document.getElementById("sectionEyebrow"), count=document.getElementById("soundCount"), state=document.getElementById("playbackState");
